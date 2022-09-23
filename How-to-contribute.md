@@ -1,11 +1,14 @@
 :warning: **We are currently setting up a way to easily contribute to the project. This wiki should therefore be seen as work in progress.** :warning:
 
-The Anatomy Re-engineering Framework is a plugin for Blender. In principle, it is possible to contribute using just Blender 3.2.2 and a text editor of choice. However, you would lack proper editing tools to catch bugs early on. On this page, we will guide you through setting up an environment, so that you can easily write high-quality code and test your code in Blender.
+The Anatomy Re-engineering Framework is a plugin for Blender. In principle, it is possible to contribute using just Blender 3.2.2 and a text editor of choice. However, you would lack the tools to catch bugs early on. If you want to do serious development, we highly recommend setting up an environment that does type-checking for you. On this page, we will guide you through setting up such an environment, so that you can easily write high-quality code and test your code in Blender.
 
 ## Prerequisites for high-quality contributions
-Code quality is important. We recommend (and may soon require) that all code is statically analyzed by `mypy`, `pylint` and `pycodestyle` before it is committed. You can install these tools yourself, or follow the tutorial below to set up an IDE where these are enabled. We currently recommend coding in Spyder, although other IDEs such as VSCodium (VSCode) or PyCharm should also work if you follow similar steps.
+Code quality is important. We recommend (and may soon require) that all code is statically analyzed by `mypy` (type checking), `pylint` (quality checking) and `pycodestyle` (PEP8 conformity checking) before it is committed. You can install these tools yourself, or follow the tutorial below to set up an IDE where these are enabled. We currently recommend coding in Spyder, although other IDEs such as VSCodium (VSCode) or PyCharm should also work if you follow similar steps.
 
 Since the Python environment has to be compatible with Blender, you will need to set up Python properly. Don't worry, it won't take long!
+
+* Spyder
+* VSCodium / VSCode
 
 ## Setting up your IDE: Spyder
 
@@ -41,7 +44,6 @@ Make sure you enable linting in Spyder's settings.
 :warning: *VSCode sends a lot of data to Microsoft, which might compromise your privacy. VSCodium is VSCode with telemetry removed, but unfortunately the required Python plugin still sends a lot of data to Microsoft regardless. Please consider using a different IDE if this affects you.* :warning:
 
 ### All steps in brief
-:warning: *These steps have not been fully tested yet.* :warning:
 * Install VSCodium or VSCode.
 * Install the [Python extension for VSCodium / VSCode](https://marketplace.visualstudio.com/items?itemName=ms-python.python).
 * Install `conda`.
@@ -61,3 +63,7 @@ in the `arf_dev` environment.
 * In case the project's files aren't found: add the path where this project is stored on your machine to the `PYTHONPATH`.
 
 Make sure you enable linting and type checking in VSCodium's or VSCode's settings.
+
+## Setting up your IDE: Any other IDE
+
+Using a different IDE is also possible. In this case, you have to make sure that you have `mypy` and `fake-bpy-module` installed in your Python environment, and that PEP8 style checking is enabled. It is possible to develop without these modules installed, but that is not recommended for high-quality code.
